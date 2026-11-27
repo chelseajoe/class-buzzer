@@ -7,29 +7,14 @@ const brand = `<header class="brand"><span class="sticker" aria-hidden="true">�
 
 db.connect((on) => { if (on && code) markHost(); });
 
-// ---------- sounds (made in the browser, no files needed) ----------
-let snd = recall("bz_sound") || { first: true, rest: true };
-function ctx() {
-  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch (e) {}
-  return audio;
+function beep() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = "square"; o.frequency.value = 880; g.gain.value = 0.08;
+    o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.25);
+  } catch (e) {}
 }
-document.addEventListener("pointerdown", ctx, { once: true }); // browsers only allow sound after a tap
-function tone(freq, start, len, vol, type = "square") {
-  const a = ctx(); if (!a) return;
-  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + start;
-  o.type = type; o.frequency.setValueAtTime(freq, t);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + len + 0.02);
-}
-// First buzz: the original buzzer beep
-function soundFirst() {
-  const a = ctx(); if (!a) return;
-  const o = a.createOscillator(), g = a.createGain();
-  o.type = "square"; o.frequency.value = 880; g.gain.value = 0.08;
-  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.25);
-}
-// Every other buzz: a small, quiet “blip”
-function soundRest() { tone(660, 0, 0.12, 0.07, "sine"); }
 function buzzList() {
   return Object.entries(room.buzzes || {}).filter(([, b]) => b.round === room.round && b.at).sort((a, b) => a[1].at - b[1].at);
 }
@@ -68,10 +53,6 @@ function viewRoom() {
         <button class="btn primary big" data-act="next">🔄 Next question</button>
       </div>
       <p class="hint" style="text-align:center;margin:0">“Next question” clears the buzzes and locks the buzzers.</p>
-      <div class="controls sounds">
-        <button class="btn small" data-act="snd" data-k="first" aria-pressed="${snd.first}">${snd.first ? "🔊" : "🔇"} First buzz sound: ${snd.first ? "On" : "Off"}</button>
-        <button class="btn small" data-act="snd" data-k="rest" aria-pressed="${snd.rest}">${snd.rest ? "🔉" : "🔇"} Other buzzes sound: ${snd.rest ? "On" : "Off"}</button>
-      </div>
     </section></div>`;
   lastFirst = first ? first[0] : null;
   const el = document.getElementById("qr");
@@ -85,17 +66,13 @@ function openRoom(c) {
   code = c; store("bz_host_room", c); lastFirst = null;
   if (unsub) unsub();
   markHost();
-  let heard = null, heardRound = null;
+  let prevFirst = null;
   unsub = db.watch(c, (r) => {
     room = r;
     if (!r || !r.state) { store("bz_host_room", null); code = null; return viewStart(); }
-    const list = buzzList();
-    if (heard === null || heardRound !== r.round) { heard = new Set(heard === null ? list.map(([id]) => id) : []); heardRound = r.round; }
-    list.forEach(([id], i) => {
-      if (heard.has(id)) return;
-      heard.add(id);
-      if (i === 0) { if (snd.first) soundFirst(); } else if (snd.rest) soundRest();
-    });
+    const list = buzzList(); const f = list[0] ? list[0][0] + ":" + r.round : null;
+    if (f && f !== prevFirst) beep();
+    prevFirst = f;
     viewRoom();
   });
 }
@@ -111,11 +88,6 @@ app.addEventListener("click", async (e) => {
   try {
     if (act === "create") await createRoom();
     else if (act === "resume") openRoom(recall("bz_host_room"));
-    else if (act === "snd") {
-      const k = b.dataset.k; snd = { ...snd, [k]: !snd[k] }; store("bz_sound", snd);
-      if (snd[k]) (k === "first" ? soundFirst : soundRest)(); // play it so you can hear it
-      viewRoom(); return;
-    }
     else if (act === "open") await db.update(code, { state: "open" });
     else if (act === "lock") await db.update(code, { state: "locked" });
     else if (act === "next") { await db.remove(`${code}/buzzes`); await db.update(code, { state: "locked", round: (room.round || 1) + 1 }); }
