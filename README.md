@@ -5,8 +5,8 @@ A phone buzzer for classroom games. Each team joins on one phone with a team nam
 It uses the same Firebase project as Fool the Table.
 
 ## Using it
-4. Teacher: open `https://YOUR-USERNAME.github.io/class-buzzer/host.html`
-   Students: scan the QR code on the teacher screen (or go to the same address without `host.html`).
+4. Teacher: open `https://chelseajoe.github.io/class-buzzer/host.html`
+   Students: scan the QR code on the teacher screen (or `https://chelseajoe.github.io/class-buzzer')
 
 ## In class
 1. Teacher: **Create a room**. A 4-number code and a QR code appear.
