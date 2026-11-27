@@ -1,13 +1,10 @@
 # Class Buzzer
 
-A phone buzzer for classroom games (like Money Jeopardy). Each team joins on one phone with a team name. The teacher’s screen shows who buzzed first, second, third… with the time difference.
+A phone buzzer for classroom games. Each team joins on one phone with a team name. The teacher’s screen shows who buzzed first, second, third… with the time difference.
 
-It uses the same Firebase project as Fool the Table (`config.js`), so there’s no new setup.
+It uses the same Firebase project as Fool the Table.
 
-## Put it on GitHub Pages
-1. Make a new public repository, for example `class-buzzer`.
-2. Upload all the files in this folder (`index.html`, `buzz.js`, `host.html`, `host.js`, `shared.js`, `config.js`, `style.css`, `README.md`).
-3. Settings → Pages → Deploy from a branch → `main` / root → Save.
+## Using it
 4. Teacher: open `https://YOUR-USERNAME.github.io/class-buzzer/host.html`
    Students: scan the QR code on the teacher screen (or go to the same address without `host.html`).
 
