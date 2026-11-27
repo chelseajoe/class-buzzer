@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E7F8F1">
+<title>Class Buzzer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔴</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { padding-top: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; font-size: clamp(16px, 4.3vw, 20px); -webkit-tap-highlight-color: transparent; }
+  .pbar { display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    padding: calc(.55rem + env(safe-area-inset-top, 0px)) max(.9rem, env(safe-area-inset-right, 0px)) .55rem max(.9rem, env(safe-area-inset-left, 0px));
+    background: var(--surface); box-shadow: 0 2px 0 var(--line); position: sticky; top: 0; z-index: 5; }
+  .pbar .me { font-weight: 700; color: var(--teal); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pbar-right { display: flex; align-items: center; gap: .6rem; flex: none; }
+  .leave { border: 0; background: none; color: var(--muted); font-size: .8em; padding: .2em .4em; }
+  .papp { flex: 1; width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;
+    padding: 1rem max(1rem, env(safe-area-inset-right, 0px)) calc(1.2rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); }
+  .card { background: var(--surface); border-radius: 20px; padding: 1.1rem; box-shadow: var(--drop); }
+  .card h1 { margin: 0 0 .5rem; color: var(--teal); font-size: 1.7em; }
+  .lbl { display: block; font-weight: 600; margin: .3rem 0 .35rem; }
+  .field.code { text-align: center; font-size: 2em; letter-spacing: .3em; font-weight: 700; }
+  .err { color: var(--coral); font-weight: 600; min-height: 1.3em; margin: .5rem 0 .2rem; }
+  .wide { width: 100%; }
+  .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; }
+  .buzz { width: min(78vw, 46vh, 360px); aspect-ratio: 1; border-radius: 50%; border: 0; font-weight: 700; font-size: clamp(2.4rem, 12vw, 4rem);
+    color: #fff; background: radial-gradient(circle at 35% 30%, #FF7A84, var(--coral) 60%, #B3202C); box-shadow: 0 12px 0 #8E1A24, 0 18px 30px rgba(0,0,0,.25);
+    transition: transform .06s ease, box-shadow .06s ease; touch-action: manipulation; user-select: none; }
+  .buzz:active:not([disabled]) { transform: translateY(10px); box-shadow: 0 2px 0 #8E1A24, 0 6px 12px rgba(0,0,0,.25); }
+  .buzz[disabled] { background: var(--line); color: var(--muted); box-shadow: 0 12px 0 #A9BFB8; cursor: not-allowed; }
+  .buzz.done { background: radial-gradient(circle at 35% 30%, #7FE6C4, var(--mint) 60%, #23876C); box-shadow: 0 12px 0 #1C6E57; color: var(--on-color); }
+  .status { font-size: 1.25em; font-weight: 600; min-height: 1.6em; }
+  .place { font-size: clamp(3rem, 18vw, 5rem); font-weight: 700; line-height: 1; }
+  .hostwait { background: var(--tag); padding: .5rem 1rem; text-align: center; font-weight: 600; font-size: .9em; }
+</style>
+</head>
+<body>
+<header class="pbar"><span id="me" class="me">🔴 Class Buzzer</span>
+  <div class="pbar-right"><span id="conn" class="dot" title="Connection"></span><button id="leaveBtn" class="leave hidden">Leave</button></div></header>
+<div id="hostWait" class="hostwait hidden" role="status">The teacher’s screen disconnected. Wait a moment…</div>
+<main id="app" class="papp" aria-live="polite"></main>
+<script type="module" src="buzz.js"></script>
+</body>
+</html>

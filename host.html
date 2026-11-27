@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Buzzer – Teacher</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔴</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body { font-size: clamp(16px, 1.2vw, 22px); }
+  .wrap { max-width: 1200px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .join { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .qr { background: #fff; padding: 8px; border-radius: 12px; line-height: 0; }
+  .qr img, .qr canvas { width: clamp(110px, 11vw, 160px) !important; height: auto !important; }
+  .code { font-size: clamp(44px, 6vw, 88px); font-weight: 700; color: var(--coral); letter-spacing: .08em; line-height: 1; background: var(--coral-soft); border: 4px dashed var(--coral); border-radius: 20px; padding: .05em .3em; font-variant-numeric: tabular-nums; }
+  .url { font-weight: 600; word-break: break-all; margin: 0; }
+  .teams { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tchip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 999px; padding: .2em .4em .2em .8em; box-shadow: inset 0 0 0 2px var(--line); font-weight: 600; }
+  .tchip.off { opacity: .5; }
+  .tchip button { border: 0; background: none; color: var(--muted); padding: 0 .3em; }
+  .main { display: flex; flex-direction: column; gap: 12px; }
+  .state { text-align: center; font-weight: 700; font-size: 1.3em; }
+  .state.open { color: var(--mint); } .state.locked { color: var(--muted); }
+  .first { text-align: center; background: var(--tag); border-radius: 20px; padding: 18px; }
+  .first .who { font-size: clamp(40px, 6vw, 90px); font-weight: 700; color: var(--teal); line-height: 1.1; word-break: break-word; }
+  .first .lab { font-weight: 600; color: var(--muted); }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 12px; background: var(--surface-2); border-radius: 14px; padding: .55em .9em; font-size: 1.15em; }
+  .row .n { font-weight: 700; width: 4.2em; white-space: nowrap; }
+  .row .nm { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .waiting { text-align: center; color: var(--muted); padding: 26px 0; font-size: 1.2em; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .controls .btn.big { flex: 1 1 14em; }
+  .pop { animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .start { max-width: 640px; margin: 0 auto; text-align: center; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"></main>
+<script type="module" src="host.js"></script>
+</body>
+</html>
