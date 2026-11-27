@@ -21,8 +21,13 @@ function tone(freq, start, len, vol, type = "square") {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
   o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + len + 0.02);
 }
-// First buzz: a loud “ta-da!”
-function soundFirst() { [[523, 0], [659, 0.09], [784, 0.18], [1047, 0.27]].forEach(([f, st]) => tone(f, st, 0.22, 0.22)); tone(1047, 0.36, 0.5, 0.2, "triangle"); }
+// First buzz: the original buzzer beep
+function soundFirst() {
+  const a = ctx(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = "square"; o.frequency.value = 880; g.gain.value = 0.08;
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.25);
+}
 // Every other buzz: a small, quiet “blip”
 function soundRest() { tone(660, 0, 0.12, 0.07, "sine"); }
 function buzzList() {

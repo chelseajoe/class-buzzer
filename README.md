@@ -19,7 +19,7 @@ It uses the same Firebase project as Fool the Table (`config.js`), so there’s 
 5. Tap **Next question** to clear the buzzes and lock again.
 
 ## Sounds
-The teacher screen plays a loud “ta-da!” for the first buzz and a small “blip” for every other buzz. Turn each one on or off with the two sound buttons under the results (your choice is remembered). Tap anywhere on the page once before class so the browser allows sound.
+The teacher screen plays a buzzer “beep” for the first buzz and a small “blip” for every other buzz. Turn each one on or off with the two sound buttons under the results (your choice is remembered). Tap anywhere on the page once before class so the browser allows sound.
 
 ## Notes
 - The buzz time is recorded by Firebase’s server clock, so a slow phone can’t cheat by having the wrong time.
